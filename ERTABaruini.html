@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMA Negeri 1 Buay Madang Timur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="fixed inset-0 flex items-center justify-center bg-gray-200 z-50">
+        <div class="bg-white rounded-lg shadow-lg p-8 w-full max-w-sm" style="box-shadow: 0 2px 16px rgba(0,0,0,0.2); background: #fff;">
+            <h2 class="text-2xl font-bold text-center text-blue-700 mb-2">SMA Negeri 1 Buay Madang Timur</h2>
+            <div class="text-center text-lg font-semibold mb-6 text-gray-700">Login Portal</div>
+            <div id="login-message" class="text-center text-red-600 mb-3 hidden"></div>
+            <form id="loginFormERTA" autocomplete="off">
+                <div class="mb-4">
+                    <label for="roleERTA" class="block mb-1 font-medium">Login sebagai</label>
+                    <select id="roleERTA" class="w-full border rounded px-3 py-2" required>
+                        <option value="">Pilih peran</option>
+                        <option value="guru">Guru</option>
+                        <option value="siswa">Siswa</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label for="usernameERTA" class="block mb-1 font-medium">Nama Lengkap</label>
+                    <input type="text" id="usernameERTA" class="w-full border rounded px-3 py-2" required autocomplete="off">
+                </div>
+                <div class="mb-6">
+                    <label for="passwordERTA" class="block mb-1 font-medium">Password</label>
+                    <input type="password" id="passwordERTA" class="w-full border rounded px-3 py-2" required>
+                </div>
+                <button type="submit" class="w-full bg-blue-700 text-white py-2 rounded font-semibold hover:bg-blue-800 transition">Login</button>
+            </form>
+        </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i data-feather="book-open" class="text-blue-600"></i>
+                    <span class="font-bold text-xl text-blue-600">SMA N 1 Buay Madang Timur</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-blue-600 font-medium">Beranda</a>
+                    <a href="#materi" class="text-gray-600 hover:text-blue-600 transition">Materi</a>
+                    <a href="#tentang" class="text-gray-600 hover:text-blue-600 transition">Tentang</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-600 transition">ANBK</a>
+                    <a href="#kontak" class="text-gray-600 hover:text-blue-600 transition">Kontak</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-gray-600 focus:outline-none">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white pb-4 px-4">
+            <a href="#" class="block py-2 text-blue-600 font-medium">Beranda</a>
+            <a href="#materi" class="block py-2 text-gray-600 hover:text-blue-600 transition">Materi</a>
+            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600 transition">Tentang</a>
+            <a href="#kontak" class="block py-2 text-gray-600 hover:text-blue-600 transition">Kontak</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-20">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Selamat Datang di Portal Pembelajaran</h1>
+                    <p class="text-xl mb-6">Temukan materi pembelajaran untuk siswa SMA N 1 Buay Madang Timur</p>
+                    <a href="#materi" class="bg-white text-blue-600 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition inline-flex items-center">
+                        <span>Lihat Materi</span>
+                        <i data-feather="arrow-right" class="ml-2"></i>
+                    </a>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <img src="http://static.photos/education/640x360/1" alt="Siswa Belajar" class="rounded-lg shadow-xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Materi Section -->
+    <section id="materi" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Materi Pembelajaran</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Akses materi pembelajaran untuk semua mata pelajaran</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Kelas 10 -->
+                <div class="bg-gray-50 rounded-xl p-6 shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                            <i data-feather="book" class="text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Kelas 10</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Materi pembelajaran untuk siswa kelas 10</p>
+                    <a href="https://drive.google.com/drive/folders/1zRlV0vPYVFa51rHUsB5mSkPI6aZkhHID" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-medium hover:text-blue-800 transition flex items-center">
+                        Buka Materi
+                        <i data-feather="external-link" class="ml-2 w-4 h-4"></i>
+                    </a>
+                </div>
+                
+                <!-- Kelas 11 -->
+                <div class="bg-gray-50 rounded-xl p-6 shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-green-100 p-3 rounded-full mr-4">
+                            <i data-feather="book" class="text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Kelas 11</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Materi pembelajaran untuk siswa kelas 11</p>
+                    <a href="https://drive.google.com/drive/folders/2" target="_blank" class="text-green-600 font-medium hover:text-green-800 transition flex items-center">
+                        <!-- Ganti LINK_FOLDER_KELAS_11 dengan link Google Drive folder Kelas 11 Anda -->
+                        <a href="https://drive.google.com/drive/folders/1tfL9wbTaqIShQIcUo38zUAnLqdD9qnjm" target="_blank" rel="noopener noreferrer" class="text-green-600 font-medium hover:text-green-800 transition flex items-center">
+                            Buka Materi
+                            <i data-feather="external-link" class="ml-2 w-4 h-4"></i>
+                        </a>
+                </div>
+                
+                <!-- Kelas 12 -->
+                <div class="bg-gray-50 rounded-xl p-6 shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-purple-100 p-3 rounded-full mr-4">
+                            <i data-feather="book" class="text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Kelas 12</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Materi pembelajaran untuk siswa kelas 12</p>
+                    <a href="https://drive.google.com/drive/folders/3" target="_blank" class="text-purple-600 font-medium hover:text-purple-800 transition flex items-center">
+                        <!-- Ganti LINK_FOLDER_KELAS_12 dengan link Google Drive folder Kelas 12 Anda -->
+                        <a href="https://drive.google.com/drive/folders/1pvq_X8CNDETOrh6vihFQ_2-yXrF9BjQ4" target="_blank" rel="noopener noreferrer" class="text-purple-600 font-medium hover:text-purple-800 transition flex items-center">
+                            Buka Materi
+                            <i data-feather="external-link" class="ml-2 w-4 h-4"></i>
+                        </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Sekolah -->
+    <section id="tentang" class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                    <img src="http://static.photos/education/640x360/2" alt="Sekolah" class="rounded-lg shadow-xl">
+                </div>
+                <div class="md:w-1/2 md:pl-12" data-aos="fade-left">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Tentang SMA N 1 Buay Madang Timur</h2>
+                    <p class="text-gray-600 mb-4">SMA Negeri 1 Buay Madang Timur adalah salah satu sekolah menengah atas terbaik di wilayah ini, yang berkomitmen untuk memberikan pendidikan berkualitas tinggi kepada siswa-siswanya.</p>
+                    <p class="text-gray-600 mb-6">Dengan fasilitas modern dan tenaga pengajar yang berpengalaman, kami berusaha menciptakan lingkungan belajar yang mendukung perkembangan akademik dan karakter siswa.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-white p-4 rounded-lg shadow-sm flex items-center">
+                            <i data-feather="award" class="text-yellow-500 mr-2"></i>
+                            <span class="font-medium">Akreditasi A</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm flex items-center">
+                            <i data-feather="users" class="text-blue-500 mr-2"></i>
+                            <span class="font-medium">Guru Berpengalaman</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm flex items-center">
+                            <i data-feather="wifi" class="text-green-500 mr-2"></i>
+                            <span class="font-medium">Fasilitas Modern</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Hubungi Kami</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Jika Anda memiliki pertanyaan tentang materi pembelajaran atau informasi sekolah</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gray-50 rounded-xl p-8" data-aos="fade-right">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Informasi Kontak</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i data-feather="map-pin" class="text-blue-600 mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Alamat</h4>
+                                <p class="text-gray-600">Jl. Pendidikan No. 123, Buay Madang Timur</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-feather="mail" class="text-blue-600 mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Email</h4>
+                                <p class="text-gray-600">info@sman1buaymadangtimur.sch.id</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-feather="phone" class="text-blue-600 mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Telepon</h4>
+                                <p class="text-gray-600">(0721) 1234567</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-8" data-aos="fade-left">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Kirim Pesan</h3>
+                    <form>
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-700 mb-2">Nama</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="block text-gray-700 mb-2">Pesan</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition flex items-center">
+                            <span>Kirim Pesan</span>
+                            <i data-feather="send" class="ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i data-feather="book-open" class="mr-2"></i>
+                        SMA N 1 Buay Madang Timur
+                    </h3>
+                    <p class="text-gray-400">Portal pembelajaran online untuk siswa SMA N 1 Buay Madang Timur.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Tautan Cepat</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Beranda</a></li>
+                        <li><a href="#materi" class="text-gray-400 hover:text-white transition">Materi</a></li>
+                        <li><a href="#tentang" class="text-gray-400 hover:text-white transition">Tentang</a></li>
+                        <li><a href="#kontak" class="text-gray-400 hover:text-white transition">Kontak</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Media Sosial</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-700 p-2 rounded-full hover:bg-blue-600 transition">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 p-2 rounded-full hover:bg-blue-400 transition">
+                            <i data-feather="twitter"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 p-2 rounded-full hover:bg-red-600 transition">
+                            <i data-feather="youtube"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 p-2 rounded-full hover:bg-pink-600 transition">
+                            <i data-feather="instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 SMA Negeri 1 Buay Madang Timur. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Login logic
+        document.getElementById('loginFormERTA').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const role = document.getElementById('roleERTA').value;
+            const username = document.getElementById('usernameERTA').value.trim();
+            const password = document.getElementById('passwordERTA').value;
+            const msg = document.getElementById('login-message');
+            msg.classList.add('hidden');
+            msg.textContent = '';
+            if (!role || !username || !password) {
+                msg.textContent = 'Semua field harus diisi!';
+                msg.classList.remove('hidden');
+                return;
+            }
+            if (password === '12345') {
+                document.getElementById('login-overlay').style.display = 'none';
+            } else {
+                msg.textContent = 'Password salah!';
+                msg.classList.remove('hidden');
+            }
+        });
+
+        // Mobile menu toggle
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Initialize AOS and Feather Icons
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            feather.replace();
+        });
+    </script>
+</body>
+</html>
